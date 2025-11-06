@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Adventskalender – 23. Türchen</title>
+
+<!-- Schriftart für Terminal-Look -->
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #0a0a0a;
+    color: #00ff80;
+    font-family: 'Inconsolata', monospace;
+    padding: 40px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  #terminal {
+    white-space: pre-line;
+  }
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    background-color: #00ff80;
+    margin-left: 4px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+  .hinweis {
+    color: #00aaff;
+    margin-top: 20px;
+    display: block;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<span class="cursor">_</span>
+
+<!-- typed.js Effekt -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+const lines = [
+  "🔐 Zugriff auf das 23. Türchen gewährt...",
+  "Datenpaket 'Weihnachtsgedicht.txt' wird geladen...",
+  "",
+  "In der Welt von Bits und Bytes,",
+  "da funkeln Lichter, oh wie heiter!",
+  "Server summen leise Lieder,",
+  "Tickets fliegen hin und wieder.",
+  "",
+  "Die Cloud glitzert wie der Schnee,",
+  "BLUE consult sorgt, dass alles geht.",
+  "Firewall brennt, der Code ist heiter,",
+  "IT weihnachtet – immer weiter!",
+  "",
+  "Passwort hier, Passwort dort,",
+  "Jeder Klick ein kleiner Sport.",
+  "",
+  "Doch am Ende, keine Sorgen –",
+  "Wir feiern fröhlich morgen! 🎅"
+];
+
+new Typed("#terminal", {
+  strings: lines,
+  typeSpeed: 40,
+  backSpeed: 0,
+  smartBackspace: false,
+  showCursor: true,
+  cursorChar: "_",
+  onComplete: function() {
+    // Hinweis nach dem Gedicht anzeigen
+    const terminal = document.getElementById("terminal");
+    const hinweis = document.createElement("span");
+    hinweis.className = "hinweis";
+    hinweis.textContent = "Dein letzter Hinweis: E";
+    terminal.appendChild(hinweis);
+  }
+});
+</script>
+</body>
+</html>
